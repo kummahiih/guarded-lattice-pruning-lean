@@ -75,3 +75,19 @@ objective that treats the kernel offsets separately. The oracle optimizes
 that objective, which omits cross-site terms. Each `rows` entry reports
 local calibration loss (`train`), local test loss (`local`), downstream
 logit error (`loss`) and the count of correct test predictions (`correct`).
+
+## Replay the two-path guard
+
+Run `python3 -I -S -B reachability.py` here with the standard library alone.
+The [script](reachability.py) checks 7,199 synthetic cases against exhaustive
+nested selection through five channels. In a three-channel example it reduces
+the rank-two loss from the segment guard's 23 to 38/9.
+
+The replay uses each fit's own stored calibration losses. Among 71 grouped
+fit–budget pairs with different deleted sets, the flag wins only at rank 11
+in fits 1, 2, 3 and 5. Among three such scalar pairs it wins only at rank 4.
+None of these wins belongs to a safe nested path. Both guards therefore
+reproduce the score sets and their held-out results at every measured budget.
+The smallest absolute gaps between distinct sets are 0.420865 (grouped)
+and 1.40626 (scalar). These comparisons use stored decimals and carry no
+roundoff certificate.

@@ -1,1 +1,4 @@
 import LatticeFiltration.NeuralCertified
+import LatticeFiltration.NeuralReach
+import LatticeFiltration.NeuralScan
+import LatticeFiltration.NeuralWitness

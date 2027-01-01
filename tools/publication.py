@@ -15,7 +15,8 @@ ZIP = ROOT / (BASE + "-zenodo.zip")
 SUMS = ROOT / (BASE + "-SHA256SUMS.txt")
 PUBLIC = [BASE + ext for ext in (".pdf", ".tex", ".bib", "-claims.json")]
 MODULES = ("Algorithm", "Buckets", "Calibration", "Certified", "Cost", "GroupFlag",
-           "Hierarchy", "Pruning", "Refinement", "Refit", "Transfer", "Volume")
+           "Hierarchy", "Pruning", "Reach", "Refinement", "Refit", "Scan", "Transfer", "Volume",
+           "Witness")
 
 
 def check(ok, message):
@@ -64,7 +65,7 @@ def members():
         "proof/lean-toolchain", "proof/lakefile.toml", "proof/lake-manifest.json",
         "proof/LatticeFiltration.lean", "proof/Audit.lean", "proof/Claims.lean",
         "experiment/README.md", "experiment/experiment.py", "experiment/neural_pruning.py",
-        "experiment/scalar.py", "experiment/scalar.json", "experiment/results.json",
+        "experiment/reachability.py", "experiment/scalar.py", "experiment/scalar.json", "experiment/results.json",
         "tools/publication.py", *PUBLIC,
     ]
     names.extend(f"proof/LatticeFiltration/Neural{m}.lean" for m in MODULES)

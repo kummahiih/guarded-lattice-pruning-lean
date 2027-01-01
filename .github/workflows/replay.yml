@@ -11,7 +11,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Check manuscript passages, archive contents and digests
-        run: python3 -I -S -B tools/publication.py
+        run: |
+          python3 -I -S -B tools/publication.py
+          python3 -I -S -B experiment/reachability.py
       - name: Fetch the pinned Linux toolchain
         run: |
           test "$(cat proof/lean-toolchain)" = "leanprover/lean4:v4.34.0"
