@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the published paper when using these proofs or experiments."
+title: "Guarded lattice pruning in Lean"
+authors:
+  - family-names: Rikula
+    given-names: Pauli
+repository-code: "https://github.com/kummahiih/guarded-lattice-pruning-lean"
+commit: "866414764a239ce77de14ea8d86f237bea8d4f58"
+version: "1"
+date-released: "2027-01-01"
+preferred-citation:
+  type: article
+  title: "Can a lattice filtration improve channel pruning?"
+  authors:
+    - family-names: Rikula
+      given-names: Pauli
+  journal: "certXiv: Journal of Certified and Reproducible Science"
+  volume: 2
+  issue: 1
+  year: 2027
+  month: 1
+  number: "certxiv:2701.00007v1"
+  url: "https://certxiv.org/abs/certxiv:2701.00007v1"

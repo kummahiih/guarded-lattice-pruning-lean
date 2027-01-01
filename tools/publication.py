@@ -69,7 +69,15 @@ def members():
         "tools/publication.py", *PUBLIC,
     ]
     names.extend(f"proof/LatticeFiltration/Neural{m}.lean" for m in MODULES)
-    return {NAME + "/" + path: (ROOT / path).read_bytes() for path in sorted(names)}
+    # These two files describe the project after publication. Package their
+    # exact v1 inputs so later documentation edits leave the deposit intact.
+    frozen = ROOT / "tools/v1-inputs"
+    sources = {
+        "README.md": frozen / "README.md.txt",
+        "tools/publication.py": frozen / "publication.py.txt",
+    }
+    return {NAME + "/" + path: sources.get(path, ROOT / path).read_bytes()
+            for path in sorted(names)}
 
 
 def sums():

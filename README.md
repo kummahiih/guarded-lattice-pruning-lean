@@ -1,8 +1,15 @@
 # Can a lattice filtration improve channel pruning?
 
-**Pauli Rikula** · 1 January 2027 · Version 1
+**Pauli Rikula** · 1 January 2027 · *certXiv: Journal of Certified and Reproducible Science* · Vol. 2, No. 1
 
-[Paper](publication/guarded-lattice-pruning-lean-v1.pdf) · [Lean entry point](proof/LatticeFiltration/NeuralCertified.lean) · [Claim mappings](publication/guarded-lattice-pruning-lean-v1-claims.json) · [Experiments](experiment/README.md)
+[certXiv:2701.00007v1](https://certxiv.org/abs/certxiv:2701.00007v1) · [Journal PDF](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf) · [Cite this article](https://certxiv.org/cite/certxiv:2701.00007v1.bib) · [TCB-0 replay](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence)
+
+certXiv awarded **TCB-0** after its Lean 4.34.0 kernel replay at
+[`866414764a23`](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58).
+All 43 declarations in the author's claim map passed. The numerical
+experiments are separate evidence.
+
+[PDF mirror](publication/guarded-lattice-pruning-lean-v1.pdf) · [Lean entry point](proof/LatticeFiltration/NeuralCertified.lean) · [Claim mappings](publication/guarded-lattice-pruning-lean-v1-claims.json) · [Experiments](experiment/README.md)
 
 **A flag can propose a better joint deletion, even when the singleton
 scores are all different.** The same flag and scores can also favor
@@ -57,12 +64,17 @@ all masks. The paper discusses an alternative oracle model on page 9.
 | --- | --- |
 | [guarded-lattice-pruning-lean-v1.pdf](publication/guarded-lattice-pruning-lean-v1.pdf) | 14-page paper |
 | [guarded-lattice-pruning-lean-v1.tex](publication/guarded-lattice-pruning-lean-v1.tex) | Complete source, including the plot |
-| [guarded-lattice-pruning-lean-v1.bib](publication/guarded-lattice-pruning-lean-v1.bib) | 13 primary references |
+| [guarded-lattice-pruning-lean-v1.bib](publication/guarded-lattice-pruning-lean-v1.bib) | 13 references cited by the paper |
 | [guarded-lattice-pruning-lean-v1-claims.json](publication/guarded-lattice-pruning-lean-v1-claims.json) | 43 verbatim passages and Lean theorem names |
 | [guarded-lattice-pruning-lean-v1-zenodo.zip](publication/guarded-lattice-pruning-lean-v1-zenodo.zip) | Standalone deposit archive with paper, proofs, experiments and licenses |
 | [guarded-lattice-pruning-lean-v1-SHA256SUMS.txt](publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt) | SHA-256 digests of the five downloads |
 
-The ZIP is ready for deposit. No Zenodo DOI or certXiv certification is claimed.
+To cite the paper, use the [journal BibTeX](https://certxiv.org/cite/certxiv:2701.00007v1.bib).
+The downloadable `.bib` above supplies the paper’s own bibliography.
+
+The ZIP preserves the files from the verified revision, including its
+original README and packaging script. The publication links above
+were added after the replay.
 The archive contains no nested copy of itself, build caches, model weights
 or training images. The proofs work directly from the extracted directory.
 
@@ -139,32 +151,23 @@ regenerate the outer archive and checksum list. TeX and compression
 versions can affect binary digests. The experiment programs and their
 separate environment are described in [experiment/README.md](experiment/README.md).
 
-## certXiv review notes
+## What certXiv checked
 
-- **Intended tier** is TCB-0 for the exact mathematical claims.
-  [certxiv.json](certxiv.json) selects the Lean project. Supply
-  [this public repository](https://github.com/kummahiih/guarded-lattice-pruning-lean)
-  and its full reviewed commit hash. The archive is for preservation.
-- **Manuscript inputs** are the PDF, TeX and separate BibTeX above.
-  The abstract is on the first page. Paste the entire claims array in
-  the claim import field and review the matches. Claim mappings record
-  the author's proposed correspondence. The service determines the tier
-  after its own replay.
-- **Suggested subject** is machine learning. **Keywords** include
-  structured pruning, Euclidean lattices, principal partitions,
-  least squares and Lean 4.
-- **Plain-language summary.** Two passes through two proposed orders
-  find every improvement that fits into one nested sequence without
-  worsening the baseline on calibration data. The test found no such
-  improvement on the pretrained classifier.
-- **References.** The bibliography audit matched 12 records with
-  no mismatches. The remaining entry is a versioned ONNX model card
-  checked manually against the checkpoint and publisher's example.
-- **Contribution and tools for author review.** Pauli Rikula specified
-  the research question, the comparison and the verification goal.
-  OpenAI Codex assisted with the mathematical arguments, Lean proofs,
-  experiments, manuscript and packaging. Author review of the final
-  contribution statement and approval of any submission remain pending.
+The [replay report](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json)
+identifies the exact commit, toolchain and kernel checks.
+The [version 1 evidence record](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence)
+lists 58 checked declarations, including all 43 mapped to passages by
+the author. The mapping explains how each formal result relates to
+the paper. Section 9 describes the assumptions and the written arguments.
+
+The reference check matched 12 of 13 entries in bibliographic registries.
+The remaining entry is the [ONNX model card](https://github.com/onnx/models/tree/c5cae0f1942c8d7727372c7b1f6b485aa39e4421/validated/vision/classification/mnist).
+The experiment checks the pinned model and example against recorded hashes.
+
+Pauli Rikula specified the research question, comparison and verification
+goal. OpenAI Codex assisted with the mathematical arguments, Lean proofs,
+experiments, manuscript and packaging. The [article](https://certxiv.org/abs/certxiv:2701.00007v1)
+records the author’s statement and the paper’s CC BY 4.0 licence.
 
 The code is provided under the [MIT license](LICENSE). Retain the
 [additional copyright and permission notice](LICENSES/third-party-MIT.txt)
