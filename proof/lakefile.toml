@@ -1,0 +1,4 @@
+name = "LatticeFiltration"
+defaultTargets = ["LatticeFiltration"]
+[[lean_lib]]
+name = "LatticeFiltration"

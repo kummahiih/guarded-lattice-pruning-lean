@@ -1,0 +1,32 @@
+name: Check Lean proofs and publication files
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check manuscript passages, archive contents and digests
+        run: python3 -I -S -B tools/publication.py
+      - name: Fetch the pinned Linux toolchain
+        run: |
+          test "$(cat proof/lean-toolchain)" = "leanprover/lean4:v4.34.0"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 --retry-all-errors \
+            https://github.com/leanprover/lean4/releases/download/v4.34.0/lean-4.34.0-linux.tar.zst \
+            -o lean.tar.zst
+          echo "caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b  lean.tar.zst" | sha256sum --check
+          mkdir lean
+          tar --zstd -xf lean.tar.zst -C lean --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Build, replay, check mapped theorems and audit project axioms
+        working-directory: proof
+        run: |
+          lake build
+          lake env leanchecker -v
+          lake env lean Claims.lean
+          lake env lean Audit.lean
